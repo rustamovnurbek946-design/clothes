@@ -61,15 +61,16 @@ const Products = () => {
     const found = cartItems.find((i) => i.id === itemId);
     return found ? found.quantity : 0;
   };
+
   const getRandomRating = () => (Math.random() * (5 - 4) + 4).toFixed(1);
 
-  // Loading & Error states
   if (isLoading)
     return (
       <div className="flex items-center justify-center min-h-screen text-gray-400 text-lg">
         Yuklanmoqda...
       </div>
     );
+
   if (error)
     return (
       <div className="flex items-center justify-center min-h-screen text-red-500 text-lg">
@@ -79,7 +80,7 @@ const Products = () => {
 
   return (
     <div className="min-h-screen bg-[#0f172a] text-gray-100">
-      {/* === CART ICON === */}
+      {/* CART ICON */}
       <div className="flex justify-end px-10 py-5 bg-[#0f172a]/80 backdrop-blur-sm sticky top-0 z-20 shadow-md">
         <button className="relative text-white text-2xl hover:text-indigo-400 transition-all duration-300">
           <i className="fa-solid fa-cart-shopping"></i>
@@ -91,7 +92,7 @@ const Products = () => {
         </button>
       </div>
 
-      {/* === HERO CAROUSEL === */}
+      {/* HERO CAROUSEL */}
       <div className="relative w-full h-[400px] rounded-b-3xl overflow-hidden shadow-2xl">
         <Carousel loop autoplay transition={{ duration: 1.2 }}>
           {[
@@ -127,7 +128,7 @@ const Products = () => {
         </Carousel>
       </div>
 
-      {/* === SEARCH === */}
+      {/* SEARCH */}
       <div className="px-10 mt-8 mb-4">
         <input
           type="text"
@@ -138,13 +139,10 @@ const Products = () => {
         />
       </div>
 
-      {/* === PRODUCT GRID === */}
+      {/* PRODUCT GRID */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 px-10 pb-20">
         {filteredData?.map((item) => {
-          const rating = React.useMemo(
-            () => item.rating || getRandomRating(),
-            [item.id]
-          );
+          const rating = item.rating || getRandomRating();
           const quantity = getItemQuantity(item.id);
 
           return (
@@ -168,7 +166,6 @@ const Products = () => {
               </CardHeader>
 
               <CardBody className="p-5">
-                {/* Nomi + Rating */}
                 <div className="flex items-center justify-between mb-2">
                   <Typography
                     color="white"
@@ -222,7 +219,7 @@ const Products = () => {
         })}
       </div>
 
-      {/* === FOOTER === */}
+      {/* FOOTER */}
       <motion.footer
         initial={{ opacity: 0, y: 50 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -239,21 +236,6 @@ const Products = () => {
               Zamonaviy kiyimlar, sifatli matolar va o'ziga xos uslub - bizda
               hammasi bor.
             </p>
-            <div className="flex items-center gap-4 mt-4">
-              {["facebook-f", "instagram", "telegram", "twitter"].map(
-                (icon, i) => (
-                  <motion.a
-                    key={i}
-                    href="#"
-                    whileHover={{ scale: 1.2, color: "#818cf8" }}
-                    transition={{ type: "spring", stiffness: 300 }}
-                    className="hover:text-indigo-400 transition-colors text-lg"
-                  >
-                    <i className={`fab fa-${icon}`}></i>
-                  </motion.a>
-                )
-              )}
-            </div>
           </div>
 
           <div>
