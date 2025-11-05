@@ -65,9 +65,7 @@ export default function Location() {
                   <h3 className="font-semibold text-indigo-700 mb-1">
                     👕 {t("popup_title")}
                   </h3>
-                  <p className="text-sm text-gray-700">
-                    {t("popup_address")}
-                  </p>
+                  <p className="text-sm text-gray-700">{t("popup_address")}</p>
                   <p className="text-xs text-gray-500 mt-1">
                     {t("popup_description")}
                   </p>
@@ -106,35 +104,35 @@ export default function Location() {
           ))}
         </div>
 
-        {/* CONTACT FORM */}
+        {/* ✅ RESPONSIVE CONTACT FORM */}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
-          className="bg-[#0f172a]/60 backdrop-blur-xl p-8 rounded-2xl border border-gray-700 shadow-lg text-center"
+          className="bg-[#0f172a]/60 backdrop-blur-xl p-6 sm:p-8 rounded-2xl border border-gray-700 shadow-lg text-center"
         >
-          <h2 className="text-3xl font-bold mb-6 text-indigo-300">
+          <h2 className="text-2xl sm:text-3xl font-bold mb-6 text-indigo-300">
             ✉️ {t("contact_title")}
           </h2>
-          <form className="grid sm:grid-cols-2 gap-6 max-w-3xl mx-auto">
+          <form className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 w-full sm:max-w-3xl mx-auto">
             <input
               type="text"
               placeholder={t("contact_name")}
-              className="p-3 rounded-lg bg-[#1e293b] placeholder:text-gray-400 border border-gray-600 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="p-3 rounded-lg bg-[#1e293b] placeholder:text-gray-400 border border-gray-600 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 w-full"
             />
             <input
               type="email"
               placeholder={t("contact_email")}
-              className="p-3 rounded-lg bg-[#1e293b] placeholder:text-gray-400 border border-gray-600 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="p-3 rounded-lg bg-[#1e293b] placeholder:text-gray-400 border border-gray-600 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 w-full"
             />
             <textarea
               rows="4"
               placeholder={t("contact_message")}
-              className="sm:col-span-2 p-3 rounded-lg bg-[#1e293b] placeholder:text-gray-400 border border-gray-600 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="sm:col-span-2 p-3 rounded-lg bg-[#1e293b] placeholder:text-gray-400 border border-gray-600 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 w-full resize-none"
             ></textarea>
             <button
               type="submit"
-              className="sm:col-span-2 mt-2 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-3 rounded-lg transition-all duration-300 shadow-lg shadow-indigo-700/40"
+              className="sm:col-span-2 mt-2 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-3 rounded-lg transition-all duration-300 shadow-lg shadow-indigo-700/40 w-full"
             >
               {t("contact_send")}
             </button>
@@ -165,9 +163,7 @@ export default function Location() {
         transition={{ delay: 0.4 }}
         className="mt-16 text-center z-10"
       >
-        <h3 className="text-gray-400 mb-4 text-lg">
-          {t("follow_us")}
-        </h3>
+        <h3 className="text-gray-400 mb-4 text-lg">{t("follow_us")}</h3>
         <div className="flex gap-10 justify-center text-3xl">
           <a href="#" className="hover:text-pink-500 transition-all duration-300">
             <i className="fa-brands fa-instagram"></i>

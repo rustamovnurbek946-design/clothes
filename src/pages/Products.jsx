@@ -33,10 +33,34 @@ const Products = () => {
   );
 
   const handleAddToCart = (item) => {
-    setCartItems((prev) => [...prev, item]);
+    setCartItems((prev) => {
+      const existing = prev.find((i) => i.id === item.id);
+      if (existing) {
+        return prev.map((i) =>
+          i.id === item.id ? { ...i, quantity: i.quantity + 1 } : i
+        );
+      } else {
+        return [...prev, { ...item, quantity: 1 }];
+      }
+    });
   };
 
-  // Tasodifiy rating funksiyasi
+  const handleUpdateQuantity = (itemId, delta) => {
+    setCartItems((prev) =>
+      prev
+        .map((i) =>
+          i.id === itemId
+            ? { ...i, quantity: Math.max(i.quantity + delta, 0) }
+            : i
+        )
+        .filter((i) => i.quantity > 0)
+    );
+  };
+
+  const getItemQuantity = (itemId) => {
+    const found = cartItems.find((i) => i.id === itemId);
+    return found ? found.quantity : 0;
+  };
   const getRandomRating = () => (Math.random() * (5 - 4) + 4).toFixed(1);
 
   // Loading & Error states
@@ -61,7 +85,7 @@ const Products = () => {
           <i className="fa-solid fa-cart-shopping"></i>
           {cartItems.length > 0 && (
             <span className="absolute -top-2 -right-3 bg-indigo-600 text-white text-xs font-bold px-2 py-0.5 rounded-full shadow">
-              {cartItems.length}
+              {cartItems.reduce((a, b) => a + b.quantity, 0)}
             </span>
           )}
         </button>
@@ -117,7 +141,11 @@ const Products = () => {
       {/* === PRODUCT GRID === */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 px-10 pb-20">
         {filteredData?.map((item) => {
-          const rating = item.rating || getRandomRating();
+          const rating = React.useMemo(
+            () => item.rating || getRandomRating(),
+            [item.id]
+          );
+          const quantity = getItemQuantity(item.id);
 
           return (
             <Card
@@ -162,12 +190,32 @@ const Products = () => {
                     "Yuqori sifatli, zamonaviy dizayndagi kiyimlar kolleksiyasi."}
                 </Typography>
 
-                <button
-                  onClick={() => handleAddToCart(item)}
-                  className="w-full py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-medium transition-all shadow-sm hover:shadow-md"
-                >
-                  Savatchaga qo'shish
-                </button>
+                {quantity === 0 ? (
+                  <button
+                    onClick={() => handleAddToCart(item)}
+                    className="w-full py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-medium transition-all shadow-sm hover:shadow-md"
+                  >
+                    Savatchaga qo'shish
+                  </button>
+                ) : (
+                  <div className="flex items-center justify-between bg-gray-800 rounded-lg py-2 px-4 select-none">
+                    <button
+                      onClick={() => handleUpdateQuantity(item.id, -1)}
+                      className="text-white text-lg px-3 py-1 rounded-md hover:bg-gray-700 transition"
+                    >
+                      -
+                    </button>
+                    <span className="text-white text-lg font-medium">
+                      {quantity}
+                    </span>
+                    <button
+                      onClick={() => handleUpdateQuantity(item.id, +1)}
+                      className="text-white text-lg px-3 py-1 rounded-md hover:bg-gray-700 transition"
+                    >
+                      +
+                    </button>
+                  </div>
+                )}
               </CardBody>
             </Card>
           );
@@ -211,19 +259,25 @@ const Products = () => {
           <div>
             <h3 className="text-white text-lg font-semibold mb-3">Bo'limlar</h3>
             <ul className="space-y-2 text-sm">
-              {["Bosh sahifa", "Mahsulotlar", "Biz haqimizda", "Bog'lanish"].map(
-                (text, i) => (
-                  <motion.li
-                    key={i}
-                    whileHover={{ x: 5 }}
-                    transition={{ duration: 0.2 }}
+              {[
+                "Bosh sahifa",
+                "Mahsulotlar",
+                "Biz haqimizda",
+                "Bog'lanish",
+              ].map((text, i) => (
+                <motion.li
+                  key={i}
+                  whileHover={{ x: 5 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <a
+                    href="#"
+                    className="hover:text-indigo-400 transition-colors"
                   >
-                    <a href="#" className="hover:text-indigo-400 transition-colors">
-                      {text}
-                    </a>
-                  </motion.li>
-                )
-              )}
+                    {text}
+                  </a>
+                </motion.li>
+              ))}
             </ul>
           </div>
 
@@ -236,8 +290,15 @@ const Products = () => {
                 "Qaytarish shartlari",
                 "Maxfiylik siyosati",
               ].map((text, i) => (
-                <motion.li key={i} whileHover={{ x: 5 }} transition={{ duration: 0.2 }}>
-                  <a href="#" className="hover:text-indigo-400 transition-colors">
+                <motion.li
+                  key={i}
+                  whileHover={{ x: 5 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <a
+                    href="#"
+                    className="hover:text-indigo-400 transition-colors"
+                  >
                     {text}
                   </a>
                 </motion.li>
